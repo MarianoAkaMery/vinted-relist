@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.env*
+.DS_Store
+dist/
+releases/
+*.zip
+tests/offline.html
+*.har
+*.webarchive
+*.mhtml
+__pycache__/

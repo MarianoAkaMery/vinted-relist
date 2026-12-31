@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "ReList per Vinted Italia",
+  "description": "Prepara un annuncio dal tuo armadio con foto e dettagli. Full Process può premere Carica in automatico. Un solo profilo.",
+  "version": "0.6.0",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://images1.vinted.net/*",
+    "https://images2.vinted.net/*"
+  ],
+  "action": {
+    "default_title": "ReList",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "art/icon-16.png",
+      "32": "art/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "live/worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.vinted.it/*"
+      ],
+      "js": [
+        "vinted.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "incognito": "not_allowed",
+  "icons": {
+    "16": "art/icon-16.png",
+    "32": "art/icon-32.png",
+    "48": "art/icon-48.png",
+    "128": "art/icon-128.png"
+  }
+}

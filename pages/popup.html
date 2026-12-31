@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReList · Vinted Italia</title>
+  <link rel="icon" href="art/icon-32.png">
+  <link rel="stylesheet" href="styles/popup.css">
+  <script type="module" src="popup/main.js"></script>
+</head>
+<body>
+  <header class="sky"><img src="art/armadio.png" alt="ReList" width="384" height="116"><span>VINTED IT</span></header>
+  <nav aria-label="Viste">
+    <button id="dashboard" aria-pressed="true"><i class="wardrobe"></i>Armadio</button>
+    <button id="console" aria-pressed="false"><i class="prompt"></i>Terminale<span id="rec" hidden></span></button>
+  </nav>
+  <main id="home">
+    <section class="player">
+      <img src="art/icon-48.png" width="36" height="36" alt="">
+      <div><h1 id="profile">Profilo…</h1><p id="status" role="status">Connessione a Vinted…</p></div>
+      <span id="page">—</span>
+    </section>
+    <fieldset id="mode" disabled>
+      <legend>Modalità</legend>
+      <div class="radios">
+        <label><input type="radio" name="mode" value="pause"><span>Pausa</span></label>
+        <label><input type="radio" name="mode" value="repost"><span>Repost</span></label>
+        <label><input type="radio" name="mode" value="full"><span>Full Process</span></label>
+      </div>
+      <p id="hint"></p>
+    </fieldset>
+    <div id="actions">
+      <button class="primary" id="bind" hidden>Collega il mio armadio</button>
+      <button class="primary" id="run" hidden>Repost</button>
+      <button class="primary" id="review" hidden>Ricontrolla e carica foto</button>
+      <button class="primary" id="condition" hidden>Applica condizioni</button>
+      <button class="primary" id="complete" hidden>Ricontrolla dettagli</button>
+      <a class="primary" id="armadio" href="https://www.vinted.it/" target="_blank" rel="noopener">Apri Vinted</a>
+    </div>
+    <details id="settings">
+      <summary>Impostazioni</summary>
+      <label class="setting">Pacco Piccolo se manca la misura<input type="checkbox" class="switch" id="small" disabled></label>
+      <label class="setting">Conferma Ripubblica in Repost<input type="checkbox" class="switch" id="confirm" disabled></label>
+      <p>Per Repost e Full Process. Vinted può salvare foto e bozza. Evita duplicati. <a href="https://www.vinted.it/terms_and_conditions" target="_blank" rel="noopener">Termini Vinted</a></p>
+      <div class="pair"><button id="reset" hidden>Scollega profilo</button></div>
+    </details>
+  </main>
+  <section id="terminal" hidden aria-label="Terminale locale">
+    <div class="bar"><strong id="terminalTitle">LOG MODE</strong><span id="count"></span>
+      <label class="power"><span id="powerLabel">OFF</span><input id="logging" aria-label="Registra eventi" class="switch" type="checkbox" disabled></label></div>
+    <div id="stream" role="log" tabindex="0" aria-label="Eventi della sessione"></div>
+    <form id="command"><label for="cmd">rl &gt;</label><input id="cmd" spellcheck="false" maxlength="32" autocomplete="off" placeholder="help" aria-label="Comando locale"><button>Invio</button></form>
+    <p id="notice" role="status">Solo sessione · Nessun dato dell’annuncio</p>
+    <div class="tools">
+      <button id="copy">Copia</button><button id="save">Esporta</button><button id="clear">Pulisci</button><button id="expand">Espandi ↗</button>
+    </div>
+  </section>
+  <footer><span id="version"></span><span class="stripes"></span><span id="connection">LOCALE</span></footer>
+</body></html>
